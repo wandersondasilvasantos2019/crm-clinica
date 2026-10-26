@@ -70,7 +70,7 @@ const NICHES = [
   { icon: Scissors, label: 'Salões de beleza e barbearias' },
   { icon: Dumbbell, label: 'Studios de pilates e personal trainers' },
   { icon: PawPrint, label: 'Petshops e banho e tosa' },
-  { icon: CalendarClock, label: 'Negócios que trabalham com agendamento' },
+  { icon: CalendarClock, label: 'Negócios que trabalham com atendimento no WhatsApp' },
 ]
 
 const PRODUCT_SLIDES = [
@@ -112,7 +112,7 @@ const STEPS = [
   },
   {
     title: 'Você começa a receber os atendimentos',
-    text: 'A secretária passa a cuidar do primeiro contato e dos agendamentos definidos para sua operação.',
+    text: 'A secretária passa a cuidar do primeiro contato e dos agendamentos ou pedidos da sua operação.',
   },
 ]
 
@@ -133,7 +133,7 @@ function CTAButton({
       rel="noopener noreferrer"
       className={`inline-flex items-center justify-center gap-2 rounded-xl bg-brand-primary font-bold text-white shadow-lg shadow-brand-primary/30 transition hover:-translate-y-0.5 hover:bg-brand-secondary hover:shadow-xl active:translate-y-0 ${sizeClasses} ${className}`}
     >
-      {children ?? 'CONVERSE COM A SECRETÁRIA AGORA'}
+      {children ?? 'TESTAR A SECRETÁRIA NO WHATSAPP'}
     </a>
   )
 }
@@ -149,7 +149,7 @@ export default function Landing() {
               Entrar
             </Link>
             <CTAButton size="md" className="hidden sm:inline-flex">
-              Converse com a Secretária
+              Testar a secretária no WhatsApp
             </CTAButton>
           </div>
         </div>
@@ -233,11 +233,11 @@ export default function Landing() {
         <div className="mx-auto max-w-5xl">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-2xl font-bold text-brand-dark sm:text-3xl">
-              Feito para negócios que vivem de agendamentos
+              Feito para negócios que vivem do atendimento no WhatsApp
             </h2>
             <p className="mt-3 text-brand-gray">
-              Se seus clientes precisam conversar com você antes de marcar um horário, o wsantos
-              pode assumir grande parte desse primeiro atendimento.
+              Se seus clientes precisam conversar com você antes de marcar um horário ou fazer um
+              pedido, o wsantos pode assumir grande parte desse primeiro atendimento.
             </p>
           </div>
           <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5">
@@ -278,8 +278,8 @@ export default function Landing() {
             Tenha sua operação organizada em um só lugar
           </h3>
           <p className="mt-3 text-brand-gray">
-            Acompanhe contatos, agendamentos e informações importantes sem depender de dezenas de
-            conversas espalhadas pelo WhatsApp.
+            Acompanhe contatos, agendamentos, pedidos e informações importantes sem depender de
+            dezenas de conversas espalhadas pelo WhatsApp.
           </p>
         </div>
       </section>
@@ -311,8 +311,7 @@ export default function Landing() {
             Pronto para parar de perder clientes por demora?
           </h2>
           <p className="mt-4 text-white/80">
-            Converse com a secretária e veja como o atendimento inteligente pode funcionar no seu
-            negócio.
+            Mande uma mensagem e veja como a secretária atende seus clientes no WhatsApp.
           </p>
           <div className="mt-8 flex justify-center">
             <CTAButton />
