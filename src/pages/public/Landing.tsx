@@ -75,27 +75,27 @@ const NICHES = [
 
 const PRODUCT_SLIDES = [
   {
-    src: 'https://ojdcadlezkzusrblhnau.supabase.co/storage/v1/object/public/Lading%20page%20wsantos%20AI/dashboard%20page.png',
+    src: 'https://ojdcadlezkzusrblhnau.supabase.co/storage/v1/object/public/Lading%20page%20wsantos%20AI/dashboard_v2.png',
     alt: 'Painel completo do negócio',
     caption: 'Painel completo do seu negócio',
   },
   {
-    src: 'https://ojdcadlezkzusrblhnau.supabase.co/storage/v1/object/public/Lading%20page%20wsantos%20AI/agendamento%20page.png',
+    src: 'https://ojdcadlezkzusrblhnau.supabase.co/storage/v1/object/public/Lading%20page%20wsantos%20AI/agendamento_v2.png',
     alt: 'Agenda organizada do negócio',
     caption: 'Agenda sempre organizada',
   },
   {
-    src: 'https://ojdcadlezkzusrblhnau.supabase.co/storage/v1/object/public/Lading%20page%20wsantos%20AI/atendimento%20page.png',
+    src: 'https://ojdcadlezkzusrblhnau.supabase.co/storage/v1/object/public/Lading%20page%20wsantos%20AI/atendimento_v2.png',
     alt: 'Conversas de atendimento em tempo real',
     caption: 'Veja as conversas em tempo real',
   },
   {
-    src: 'https://ojdcadlezkzusrblhnau.supabase.co/storage/v1/object/public/Lading%20page%20wsantos%20AI/contato%20page.png',
+    src: 'https://ojdcadlezkzusrblhnau.supabase.co/storage/v1/object/public/Lading%20page%20wsantos%20AI/contato_v2.png',
     alt: 'Lista de contatos do negócio',
     caption: 'Todos os contatos num só lugar',
   },
   {
-    src: 'https://ojdcadlezkzusrblhnau.supabase.co/storage/v1/object/public/Lading%20page%20wsantos%20AI/estatitica%20page.png',
+    src: 'https://ojdcadlezkzusrblhnau.supabase.co/storage/v1/object/public/Lading%20page%20wsantos%20AI/estatistica_v2.png',
     alt: 'Estatísticas de atendimento',
     caption: 'Acompanhe os resultados',
   },
