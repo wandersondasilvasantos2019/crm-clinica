@@ -19,7 +19,7 @@ import LogoWsantos from '@/components/LogoWsantos'
 import ProductCarousel from '@/components/landing/ProductCarousel'
 
 // Troque aqui o número que recebe o clique do botão CTA (formato DDI+DDD+número, sem símbolos).
-const WHATSAPP_NUMBER = '5567992234078'
+const WHATSAPP_NUMBER = '556793312948'
 const WHATSAPP_MESSAGE = 'Quero testar a secretária inteligente'
 const CTA_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`
 
