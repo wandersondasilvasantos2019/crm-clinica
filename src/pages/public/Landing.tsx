@@ -188,20 +188,6 @@ export default function Landing() {
             ))}
           </div>
 
-          <div className="mt-10 border-t border-gray-100 pt-8">
-            <p className="text-center text-sm font-semibold text-brand-dark">Como funciona</p>
-            <div className="mt-6 grid gap-6 sm:grid-cols-3">
-              {COMO_FUNCIONA.map((text, i) => (
-                <div key={text} className="flex items-start gap-3 sm:flex-col sm:items-center sm:text-center">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-primary/10 text-sm font-bold text-brand-primary">
-                    {i + 1}
-                  </span>
-                  <p className="text-sm text-gray-600">{text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
           <div className="mt-10 flex justify-center">
             <CTAButton />
           </div>
@@ -241,15 +227,24 @@ export default function Landing() {
 
       {/* CTA FINAL */}
       <section className="bg-brand-dark px-4 py-14 text-center text-white sm:px-6 sm:py-20">
-        <div className="mx-auto max-w-2xl">
-          <h2 className="text-2xl font-bold sm:text-4xl">
-            Pronto para parar de perder clientes por demora?
-          </h2>
+        <div className="mx-auto max-w-4xl">
+          <h2 className="text-2xl font-bold sm:text-4xl">Como funciona</h2>
           <p className="mt-4 text-white/80">
-            Responda 4 perguntas rápidas e receba o acesso por WhatsApp e e-mail assim que o Pix
-            for confirmado.
+            Em poucos minutos sua secretária está pronta para atender.
           </p>
-          <div className="mt-8 flex justify-center">
+
+          <div className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-10">
+            {COMO_FUNCIONA.map((text, i) => (
+              <div key={text} className="flex flex-col items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-primary text-base font-bold text-white">
+                  {i + 1}
+                </span>
+                <p className="text-sm text-white/80 sm:text-base">{text}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-10 flex justify-center">
             <CTAButton />
           </div>
         </div>
