@@ -3,6 +3,7 @@ import { Loader2 } from 'lucide-react'
 import { useInstance } from '@/context/InstanceContext'
 import { CHECKLIST_AGENDAMENTO, CHECKLIST_PEDIDOS } from '@/lib/tutorialChecklist'
 import { SUPORTE_WHATSAPP_LINK, TUTORIAL_VIDEO_URLS, checklistStorageKey } from '@/lib/onboarding'
+import VideoComCapa from '@/components/onboarding/VideoComCapa'
 import ChecklistPrimeirosPassos from '@/components/tutorial/ChecklistPrimeirosPassos'
 import type { TipoNegocio } from '@/types/database'
 
@@ -108,13 +109,9 @@ export default function Tutorial() {
       </div>
 
       <section className="card">
-        <video
-          controls
-          playsInline
-          preload="metadata"
-          className="aspect-video w-full max-w-3xl rounded-xl bg-black"
-          src={TUTORIAL_VIDEO_URLS[tipoNegocio]}
-        />
+        <div className="max-w-3xl">
+          <VideoComCapa src={TUTORIAL_VIDEO_URLS[tipoNegocio]} />
+        </div>
       </section>
 
       <ChecklistPrimeirosPassos

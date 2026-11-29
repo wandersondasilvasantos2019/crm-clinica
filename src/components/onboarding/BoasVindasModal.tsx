@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { X } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import { TUTORIAL_VIDEO_URLS } from '@/lib/onboarding'
+import VideoComCapa from './VideoComCapa'
 import type { TipoNegocio } from '@/types/database'
 
 interface BoasVindasModalProps {
@@ -66,13 +67,7 @@ export default function BoasVindasModal({ tipoNegocio }: BoasVindasModalProps) {
             Em poucos minutos você deixa sua secretária pronta para atender.
           </p>
 
-          <video
-            controls
-            playsInline
-            preload="metadata"
-            className="w-full rounded-xl bg-black"
-            src={TUTORIAL_VIDEO_URLS[tipoNegocio]}
-          />
+          <VideoComCapa src={TUTORIAL_VIDEO_URLS[tipoNegocio]} />
 
           <div className="flex flex-col gap-2 sm:flex-row">
             <button type="button" className="btn-primary flex-1" onClick={() => marcarTutorialVisto()}>
