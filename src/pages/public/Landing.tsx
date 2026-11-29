@@ -1,19 +1,5 @@
 import type { ReactNode } from 'react'
-import {
-  BellRing,
-  CalendarCheck,
-  CalendarClock,
-  CalendarX2,
-  Clock,
-  Dumbbell,
-  LayoutDashboard,
-  MessageCircle,
-  PawPrint,
-  PhoneOff,
-  Scissors,
-  Sparkles,
-  Stethoscope,
-} from 'lucide-react'
+import { BellRing, CalendarCheck, CalendarX2, Clock, LayoutDashboard, MessageCircle, PhoneOff } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import LogoWsantos from '@/components/LogoWsantos'
 import ProductCarousel from '@/components/landing/ProductCarousel'
@@ -61,15 +47,6 @@ const SOLUTIONS = [
   },
 ]
 
-const NICHES = [
-  { icon: Stethoscope, label: 'Clínicas de saúde' },
-  { icon: Sparkles, label: 'Studios de estética' },
-  { icon: Scissors, label: 'Salões de beleza e barbearias' },
-  { icon: Dumbbell, label: 'Studios de pilates e personal trainers' },
-  { icon: PawPrint, label: 'Petshops e banho e tosa' },
-  { icon: CalendarClock, label: 'Negócios que trabalham com atendimento no WhatsApp' },
-]
-
 const PRODUCT_SLIDES = [
   {
     src: 'https://ojdcadlezkzusrblhnau.supabase.co/storage/v1/object/public/Lading%20page%20wsantos%20AI/dashboard_v2.png',
@@ -98,19 +75,10 @@ const PRODUCT_SLIDES = [
   },
 ]
 
-const STEPS = [
-  {
-    title: 'Você nos conta como seu negócio funciona',
-    text: 'Entendemos seus serviços, horários, profissionais e regras de atendimento.',
-  },
-  {
-    title: 'Configuramos sua secretária',
-    text: 'Adaptamos o atendimento para a realidade da sua empresa.',
-  },
-  {
-    title: 'Você começa a receber os atendimentos',
-    text: 'A secretária passa a cuidar do primeiro contato e dos agendamentos ou pedidos da sua operação.',
-  },
+const COMO_FUNCIONA = [
+  'Você responde o quiz',
+  'Paga o Pix e recebe o acesso na hora',
+  'Configura seu negócio e a secretária começa a atender',
 ]
 
 function CTAButton({
@@ -128,7 +96,7 @@ function CTAButton({
       to={CTA_LINK}
       className={`inline-flex items-center justify-center gap-2 rounded-xl bg-brand-primary font-bold text-white shadow-lg shadow-brand-primary/30 transition hover:-translate-y-0.5 hover:bg-brand-secondary hover:shadow-xl active:translate-y-0 ${sizeClasses} ${className}`}
     >
-      {children ?? 'TESTAR A SECRETÁRIA NO WHATSAPP'}
+      {children ?? 'QUERO MINHA SECRETÁRIA POR R$ 39,90'}
     </Link>
   )
 }
@@ -144,14 +112,14 @@ export default function Landing() {
               Entrar
             </Link>
             <CTAButton size="md" className="hidden sm:inline-flex">
-              Testar a secretária no WhatsApp
+              Quero minha secretária
             </CTAButton>
           </div>
         </div>
       </header>
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-brand-dark px-4 py-20 text-white sm:px-6 sm:py-28">
+      <section className="relative overflow-hidden bg-brand-dark px-4 py-14 text-white sm:px-6 sm:py-20">
         <div
           aria-hidden
           className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-primary/20 blur-3xl"
@@ -170,13 +138,15 @@ export default function Landing() {
           </p>
           <div className="mt-8 flex flex-col items-center gap-3">
             <CTAButton />
-            <span className="text-xs text-white/60">Teste uma conversa real com a secretária.</span>
+            <span className="text-xs text-white/60">
+              Responda 4 perguntas rápidas e veja a oferta. Leva cerca de 2 minutos.
+            </span>
           </div>
         </div>
       </section>
 
       {/* DOR */}
-      <section className="px-4 py-16 sm:px-6 sm:py-24">
+      <section className="px-4 py-12 sm:px-6 sm:py-16">
         <div className="mx-auto max-w-5xl">
           <h2 className="text-center text-2xl font-bold text-brand-dark sm:text-3xl">
             Quantas dessas situações acontecem no seu negócio?
@@ -196,7 +166,7 @@ export default function Landing() {
       </section>
 
       {/* SECRETÁRIA DIGITAL */}
-      <section className="bg-white px-4 py-16 sm:px-6 sm:py-24">
+      <section className="bg-white px-4 py-12 sm:px-6 sm:py-16">
         <div className="mx-auto max-w-5xl">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-2xl font-bold text-brand-dark sm:text-3xl">
@@ -217,39 +187,29 @@ export default function Landing() {
               </div>
             ))}
           </div>
+
+          <div className="mt-10 border-t border-gray-100 pt-8">
+            <p className="text-center text-sm font-semibold text-brand-dark">Como funciona</p>
+            <div className="mt-6 grid gap-6 sm:grid-cols-3">
+              {COMO_FUNCIONA.map((text, i) => (
+                <div key={text} className="flex items-start gap-3 sm:flex-col sm:items-center sm:text-center">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-primary/10 text-sm font-bold text-brand-primary">
+                    {i + 1}
+                  </span>
+                  <p className="text-sm text-gray-600">{text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
           <div className="mt-10 flex justify-center">
             <CTAButton />
           </div>
         </div>
       </section>
 
-      {/* FEITO PARA */}
-      <section className="border-t border-gray-100 bg-white px-4 py-16 sm:px-6 sm:py-24">
-        <div className="mx-auto max-w-5xl">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-2xl font-bold text-brand-dark sm:text-3xl">
-              Feito para negócios que vivem do atendimento no WhatsApp
-            </h2>
-            <p className="mt-3 text-brand-gray">
-              Se seus clientes precisam conversar com você antes de marcar um horário ou fazer um
-              pedido, o wsantos pode assumir grande parte desse primeiro atendimento.
-            </p>
-          </div>
-          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5">
-            {NICHES.map(({ icon: Icon, label }) => (
-              <div key={label} className="card flex flex-col items-center gap-3 py-6 text-center">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-primary/10 text-brand-primary">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <p className="text-sm font-medium text-gray-700">{label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* SISTEMA + PRODUTO */}
-      <section className="bg-brand-light px-4 py-16 sm:px-6 sm:py-24">
+      <section className="bg-brand-light px-4 py-12 sm:px-6 sm:py-16">
         <div className="mx-auto max-w-4xl text-center">
           <h2 className="text-2xl font-bold text-brand-dark sm:text-3xl">
             Veja sua secretária trabalhando
@@ -279,34 +239,15 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* COMO FUNCIONA */}
-      <section className="bg-white px-4 py-16 sm:px-6 sm:py-24">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="text-center text-2xl font-bold text-brand-dark sm:text-3xl">
-            Como funciona
-          </h2>
-          <div className="mt-12 grid gap-8 sm:grid-cols-3">
-            {STEPS.map(({ title, text }, i) => (
-              <div key={title} className="text-center">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand-primary text-lg font-bold text-white">
-                  {i + 1}
-                </div>
-                <p className="mt-4 text-sm font-semibold text-brand-dark sm:text-base">{title}</p>
-                <p className="mt-1.5 text-sm text-gray-600">{text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* CTA FINAL */}
-      <section className="bg-brand-dark px-4 py-20 text-center text-white sm:px-6 sm:py-28">
+      <section className="bg-brand-dark px-4 py-14 text-center text-white sm:px-6 sm:py-20">
         <div className="mx-auto max-w-2xl">
           <h2 className="text-2xl font-bold sm:text-4xl">
             Pronto para parar de perder clientes por demora?
           </h2>
           <p className="mt-4 text-white/80">
-            Mande uma mensagem e veja como a secretária atende seus clientes no WhatsApp.
+            Responda 4 perguntas rápidas e receba o acesso por WhatsApp e e-mail assim que o Pix
+            for confirmado.
           </p>
           <div className="mt-8 flex justify-center">
             <CTAButton />
