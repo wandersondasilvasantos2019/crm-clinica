@@ -32,13 +32,13 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { to: '/app', label: 'Dashboard', icon: LayoutDashboard, end: true },
-  { to: '/app/tutorial', label: 'Tutorial', icon: PlayCircle },
   { to: '/app/contatos', label: 'Contatos', icon: Users },
   { to: '/app/agendamentos', label: 'Agendamentos', icon: CalendarDays },
   { to: '/app/estatisticas', label: 'Estatísticas', icon: BarChart3 },
   { to: '/app/configuracoes', label: 'Configurações', icon: Settings },
   { to: '/app/atendimentos', label: 'Atendimentos', icon: Headset },
   { to: '/app/clientes/novo', label: 'Cadastrar Cliente', icon: UserPlus, adminOnly: true },
+  { to: '/app/tutorial', label: 'Tutorial', icon: PlayCircle },
 ]
 
 // Vertical de pedidos (restaurante/marmitaria): troca Contatos/Agendamentos por Pedidos/Cardápio

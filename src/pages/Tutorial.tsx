@@ -112,7 +112,7 @@ export default function Tutorial() {
           controls
           playsInline
           preload="metadata"
-          className="w-full rounded-xl bg-black"
+          className="aspect-video w-full max-w-3xl rounded-xl bg-black"
           src={TUTORIAL_VIDEO_URLS[tipoNegocio]}
         />
       </section>
