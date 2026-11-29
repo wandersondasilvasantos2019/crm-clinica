@@ -9,6 +9,7 @@ import Agendamentos from '@/pages/Agendamentos'
 import Estatisticas from '@/pages/Estatisticas'
 import Configuracoes from '@/pages/Configuracoes'
 import Atendimentos from '@/pages/Atendimentos'
+import Tutorial from '@/pages/Tutorial'
 import ClienteNovo from '@/pages/ClienteNovo'
 import Cardapio from '@/pages/Cardapio'
 import Pedidos from '@/pages/Pedidos'
@@ -86,6 +87,16 @@ export default function App() {
           <ProtectedRoute>
             <Layout>
               <Atendimentos />
+            </Layout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/app/tutorial"
+        element={
+          <ProtectedRoute>
+            <Layout>
+              <Tutorial />
             </Layout>
           </ProtectedRoute>
         }

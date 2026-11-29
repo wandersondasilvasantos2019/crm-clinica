@@ -8,10 +8,12 @@ interface AuthContextValue {
   user: User | null
   role: UsuarioRole | null
   ownInstanceId: string | null
+  tutorialVistoEm: string | null
   loading: boolean
   roleLoading: boolean
   signIn: (email: string, password: string) => Promise<{ error: string | null }>
   signOut: () => Promise<void>
+  marcarTutorialVisto: () => Promise<void>
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined)
@@ -26,6 +28,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     userId: string
     role: UsuarioRole | null
     ownInstanceId: string | null
+    tutorialVistoEm: string | null
   } | null>(null)
   const userId = session?.user.id ?? null
 
@@ -54,12 +57,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     supabase
       .from('usuarios')
-      .select('role, instance_id')
+      .select('role, instance_id, tutorial_visto_em')
       .eq('id', userId)
       .maybeSingle()
       .then(({ data }) => {
         if (cancelled) return
-        setRoleState({ userId, role: data?.role ?? null, ownInstanceId: data?.instance_id ?? null })
+        setRoleState({
+          userId,
+          role: data?.role ?? null,
+          ownInstanceId: data?.instance_id ?? null,
+          tutorialVistoEm: data?.tutorial_visto_em ?? null,
+        })
       })
 
     return () => {
@@ -70,6 +78,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const roleCarregado = roleState !== null && roleState.userId === userId
   const role = roleCarregado ? roleState.role : null
   const ownInstanceId = roleCarregado ? roleState.ownInstanceId : null
+  const tutorialVistoEm = roleCarregado ? roleState.tutorialVistoEm : null
   const roleLoading = userId !== null && !roleCarregado
 
   async function signIn(email: string, password: string) {
@@ -81,6 +90,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await supabase.auth.signOut()
   }
 
+  // Marca localmente na hora (não trava o pop-up esperando a rede) e manda a
+  // RPC em paralelo. Se ela falhar, o estado local já escondeu o pop-up nesta
+  // sessão, mas o banco continua com tutorial_visto_em nulo — o próximo login
+  // busca de novo e tenta marcar outra vez.
+  async function marcarTutorialVisto() {
+    setRoleState((prev) => (prev ? { ...prev, tutorialVistoEm: new Date().toISOString() } : prev))
+    try {
+      await supabase.rpc('marcar_tutorial_visto')
+    } catch {
+      // sem conexão ou erro inesperado — próximo login tenta de novo
+    }
+  }
+
   return (
     <AuthContext.Provider
       value={{
@@ -88,10 +110,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         user: session?.user ?? null,
         role,
         ownInstanceId,
+        tutorialVistoEm,
         loading,
         roleLoading,
         signIn,
         signOut,
+        marcarTutorialVisto,
       }}
     >
       {children}

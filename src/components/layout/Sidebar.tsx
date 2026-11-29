@@ -12,12 +12,15 @@ import {
   X,
   ClipboardList,
   UtensilsCrossed,
+  PlayCircle,
+  LifeBuoy,
   type LucideIcon,
 } from 'lucide-react'
 import clsx from 'clsx'
 import { useAuth } from '@/context/AuthContext'
 import { useInstance } from '@/context/InstanceContext'
 import LogoWsantos from '@/components/LogoWsantos'
+import { SUPORTE_WHATSAPP_LINK } from '@/lib/onboarding'
 
 interface NavItem {
   to: string
@@ -29,6 +32,7 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { to: '/app', label: 'Dashboard', icon: LayoutDashboard, end: true },
+  { to: '/app/tutorial', label: 'Tutorial', icon: PlayCircle },
   { to: '/app/contatos', label: 'Contatos', icon: Users },
   { to: '/app/agendamentos', label: 'Agendamentos', icon: CalendarDays },
   { to: '/app/estatisticas', label: 'Estatísticas', icon: BarChart3 },
@@ -129,6 +133,16 @@ export default function Sidebar({ mobileOpen, onClose }: SidebarProps) {
             </div>
             <ChevronDown className="h-4 w-4 shrink-0 text-white/40" />
           </div>
+
+          <a
+            href={SUPORTE_WHATSAPP_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-1 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-white/60 transition hover:bg-white/5 hover:text-white"
+          >
+            <LifeBuoy className="h-4 w-4" />
+            Falar com o suporte
+          </a>
 
           <button
             onClick={signOut}

@@ -1,13 +1,18 @@
 import { useState, type ReactNode } from 'react'
 import { Menu } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
+import { useInstance } from '@/context/InstanceContext'
 import Sidebar from './Sidebar'
 import InstanceSwitcher from './InstanceSwitcher'
 import AlertaPedidos from '@/components/pedidos/AlertaPedidos'
+import BoasVindasModal from '@/components/onboarding/BoasVindasModal'
 
 export default function Layout({ children }: { children: ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false)
-  const { role } = useAuth()
+  const { role, tutorialVistoEm } = useAuth()
+  const { instances, instanceId } = useInstance()
+  const tipoNegocio = instances.find((i) => i.instance_id === instanceId)?.tipo_negocio
+  const mostrarBoasVindas = role === 'cliente' && tutorialVistoEm === null && !!tipoNegocio
 
   return (
     <div className="flex min-h-screen bg-brand-light">
@@ -32,6 +37,8 @@ export default function Layout({ children }: { children: ReactNode }) {
 
         <main className="flex-1 p-4 sm:p-6">{children}</main>
       </div>
+
+      {mostrarBoasVindas && <BoasVindasModal tipoNegocio={tipoNegocio} />}
     </div>
   )
 }
