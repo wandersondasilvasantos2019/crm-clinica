@@ -14,6 +14,7 @@ import Cardapio from '@/pages/Cardapio'
 import Pedidos from '@/pages/Pedidos'
 import AgendarPublico from '@/pages/public/AgendarPublico'
 import Landing from '@/pages/public/Landing'
+import Quiz from '@/pages/public/Quiz'
 
 export default function App() {
   return (
@@ -22,6 +23,7 @@ export default function App() {
       <Route path="/landing" element={<Navigate to="/" replace />} />
       <Route path="/login" element={<Login />} />
       <Route path="/agendar/:slug" element={<AgendarPublico />} />
+      <Route path="/comecar" element={<Quiz />} />
       <Route
         path="/app"
         element={

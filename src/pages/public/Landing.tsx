@@ -18,10 +18,7 @@ import { Link } from 'react-router-dom'
 import LogoWsantos from '@/components/LogoWsantos'
 import ProductCarousel from '@/components/landing/ProductCarousel'
 
-// Troque aqui o número que recebe o clique do botão CTA (formato DDI+DDD+número, sem símbolos).
-const WHATSAPP_NUMBER = '556793312948'
-const WHATSAPP_MESSAGE = 'Quero testar a secretária inteligente'
-const CTA_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`
+const CTA_LINK = '/comecar'
 
 const PROBLEMS = [
   {
@@ -127,14 +124,12 @@ function CTAButton({
 }) {
   const sizeClasses = size === 'lg' ? 'px-8 py-4 text-base sm:text-lg' : 'px-5 py-2.5 text-sm'
   return (
-    <a
-      href={CTA_LINK}
-      target="_blank"
-      rel="noopener noreferrer"
+    <Link
+      to={CTA_LINK}
       className={`inline-flex items-center justify-center gap-2 rounded-xl bg-brand-primary font-bold text-white shadow-lg shadow-brand-primary/30 transition hover:-translate-y-0.5 hover:bg-brand-secondary hover:shadow-xl active:translate-y-0 ${sizeClasses} ${className}`}
     >
       {children ?? 'TESTAR A SECRETÁRIA NO WHATSAPP'}
-    </a>
+    </Link>
   )
 }
 
