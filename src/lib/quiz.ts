@@ -29,7 +29,7 @@ export const OFERTA_TITULOS: Record<DorKey, string> = {
   preso_celular: 'Tenha mais tempo livre sem deixar o atendimento de lado',
 }
 
-export const WHATSAPP_ATENDENTE_LINK = `https://wa.me/556793312948?text=${encodeURIComponent(
+export const WHATSAPP_ATENDENTE_LINK = `https://wa.me/5567992234078?text=${encodeURIComponent(
   'Oi! Vi a oferta de R$ 39,90 e quero tirar uma dúvida.'
 )}`
 
