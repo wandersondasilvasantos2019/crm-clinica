@@ -79,7 +79,7 @@ export const CHECKLIST_PEDIDOS: ChecklistItemDef[] = [
   },
   {
     id: 'cardapio',
-    titulo: 'Montar seu cardápio',
+    titulo: 'Cadastrar seus produtos',
     descricao: 'Cadastre os itens que seu negócio vende, com preço e categoria.',
     rota: '/app/cardapio',
     manual: false,

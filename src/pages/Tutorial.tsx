@@ -16,7 +16,7 @@ const PASSO_A_PASSO: Record<TipoNegocio, string[]> = {
     'Acompanhe as conversas em tempo real em Atendimentos.',
   ],
   pedidos: [
-    'Monte seu cardápio em Cardápio.',
+    'Cadastre seus produtos em Produtos.',
     'Configure entrega, pagamento e horário de funcionamento em Configurações.',
     'Conecte o WhatsApp do seu negócio em Configurações.',
     'A secretária conversa com seus clientes e fecha os pedidos automaticamente.',

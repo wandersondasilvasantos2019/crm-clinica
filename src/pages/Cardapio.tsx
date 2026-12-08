@@ -40,20 +40,20 @@ export default function Cardapio() {
   }
 
   if (!instanceId) {
-    return <p className="text-sm text-gray-400">Selecione um negócio para visualizar o cardápio.</p>
+    return <p className="text-sm text-gray-400">Selecione um negócio para visualizar os produtos.</p>
   }
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Cardápio</h1>
+        <h1 className="text-2xl font-bold text-gray-900">Produtos</h1>
         <p className="text-sm text-brand-gray">Itens oferecidos pelo negócio</p>
       </div>
 
       <section className="card">
         <div className="mb-4 flex items-center justify-between">
           <div>
-            <h2 className="text-base font-semibold text-gray-900">Itens do cardápio</h2>
+            <h2 className="text-base font-semibold text-gray-900">Lista de produtos</h2>
             <p className="text-sm text-gray-400">Itens inativos não são oferecidos pela IA</p>
           </div>
           <button
