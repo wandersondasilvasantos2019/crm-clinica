@@ -14,7 +14,7 @@ export default function StepOferta({ dor, volume, quemAtende, gerando, onGerarPi
   return (
     <div className="space-y-5 text-center">
       <h2 className="text-xl font-bold text-brand-dark">{OFERTA_TITULOS[dor]}</h2>
-      <p className="text-sm text-brand-gray">{diagnostico(volume, quemAtende)}</p>
+      <p className="text-sm text-brand-gray">{diagnostico(volume, quemAtende, dor)}</p>
 
       <div className="space-y-3 rounded-2xl border border-gray-100 bg-white p-5 text-left shadow-sm">
         <p className="text-base font-semibold text-brand-dark">Secretária virtual + CRM de agendamento no WhatsApp</p>
