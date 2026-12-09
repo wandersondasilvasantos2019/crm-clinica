@@ -4,19 +4,21 @@ import LogoWsantos from '@/components/LogoWsantos'
 import PublicShell from '@/components/public/PublicShell'
 import BackButton from '@/components/quiz/BackButton'
 import QuizProgressBar from '@/components/quiz/QuizProgressBar'
-import StepRamo from '@/components/quiz/StepRamo'
-import StepDor from '@/components/quiz/StepDor'
+import StepPergunta from '@/components/quiz/StepPergunta'
 import StepContato from '@/components/quiz/StepContato'
 import StepResumo from '@/components/quiz/StepResumo'
 import StepOferta from '@/components/quiz/StepOferta'
 import StepPix from '@/components/quiz/StepPix'
 import { normalizePhoneForStorage } from '@/lib/phone'
+import { DOR_OPTIONS, QUEM_ATENDE_OPTIONS, RAMO_OPTIONS, VOLUME_OPTIONS } from '@/lib/quiz'
 import { consultarStatusPix, gerarPix } from '@/lib/quizPix'
 import { clearQuizState, loadQuizState, saveQuizState, type QuizStep } from '@/lib/quizStorage'
-import type { DorKey, QuizAnswers, RamoKey } from '@/types/quiz'
+import type { DorKey, QuemAtendeKey, QuizAnswers, RamoKey, VolumeKey } from '@/types/quiz'
 
 const EMPTY_ANSWERS: QuizAnswers = {
   ramo: null,
+  volume: null,
+  quemAtende: null,
   dor: null,
   nome: '',
   empresa: '',
@@ -81,6 +83,8 @@ export default function Quiz() {
       email: answers.email,
       tipo_negocio: 'agendamento',
       ramo: answers.ramo as RamoKey,
+      volume_semanal: answers.volume as VolumeKey,
+      quem_atende: answers.quemAtende as QuemAtendeKey,
       dor: answers.dor as DorKey,
     })
 
@@ -114,7 +118,9 @@ export default function Quiz() {
     }
     if (step === 2) setStep(1)
     else if (step === 3) setStep(2)
-    else if (step === 'resumo') setStep(3)
+    else if (step === 4) setStep(3)
+    else if (step === 5) setStep(4)
+    else if (step === 'resumo') setStep(5)
     else if (step === 'oferta') setStep('resumo')
     else if (step === 'pix') {
       pixRequestIdRef.current += 1
@@ -137,7 +143,9 @@ export default function Quiz() {
       {showBackButton && <BackButton onClick={handleBack} />}
 
       {step === 1 && (
-        <StepRamo
+        <StepPergunta
+          titulo="Qual é o seu tipo de negócio?"
+          opcoes={RAMO_OPTIONS}
           onSelect={(ramo) => {
             setAnswers((a) => ({ ...a, ramo }))
             setStep(2)
@@ -146,15 +154,40 @@ export default function Quiz() {
       )}
 
       {step === 2 && (
-        <StepDor
-          onSelect={(dor) => {
-            setAnswers((a) => ({ ...a, dor }))
+        <StepPergunta
+          titulo="Quantos atendimentos você faz por semana?"
+          subtitulo="Uma média já ajuda."
+          opcoes={VOLUME_OPTIONS}
+          onSelect={(volume) => {
+            setAnswers((a) => ({ ...a, volume }))
             setStep(3)
           }}
         />
       )}
 
       {step === 3 && (
+        <StepPergunta
+          titulo="Quem responde o WhatsApp do negócio hoje?"
+          opcoes={QUEM_ATENDE_OPTIONS}
+          onSelect={(quemAtende) => {
+            setAnswers((a) => ({ ...a, quemAtende }))
+            setStep(4)
+          }}
+        />
+      )}
+
+      {step === 4 && (
+        <StepPergunta
+          titulo="O que mais atrapalha a sua agenda?"
+          opcoes={DOR_OPTIONS}
+          onSelect={(dor) => {
+            setAnswers((a) => ({ ...a, dor }))
+            setStep(5)
+          }}
+        />
+      )}
+
+      {step === 5 && (
         <StepContato
           nome={answers.nome}
           empresa={answers.empresa}
@@ -174,12 +207,18 @@ export default function Quiz() {
           whatsappMasked={answers.whatsappMasked}
           email={answers.email}
           onConfirm={() => setStep('oferta')}
-          onCorrigir={() => setStep(3)}
+          onCorrigir={() => setStep(5)}
         />
       )}
 
-      {step === 'oferta' && answers.dor && (
-        <StepOferta dor={answers.dor} gerando={pixLoading} onGerarPix={handleGerarPix} />
+      {step === 'oferta' && answers.dor && answers.volume && answers.quemAtende && (
+        <StepOferta
+          dor={answers.dor}
+          volume={answers.volume}
+          quemAtende={answers.quemAtende}
+          gerando={pixLoading}
+          onGerarPix={handleGerarPix}
+        />
       )}
 
       {step === 'pix' && (

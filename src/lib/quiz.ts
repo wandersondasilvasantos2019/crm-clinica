@@ -1,24 +1,59 @@
-import type { DorKey, RamoKey } from '@/types/quiz'
+import type { DorKey, QuemAtendeKey, RamoKey, VolumeKey } from '@/types/quiz'
 
-export const RAMO_OPTIONS: { key: RamoKey; label: string }[] = [
+export interface Opcao<K extends string> {
+  key: K
+  label: string
+}
+
+export const RAMO_OPTIONS: Opcao<RamoKey>[] = [
   { key: 'clinica_consultorio', label: 'Clínica ou consultório' },
+  { key: 'estetica_beleza', label: 'Estética ou beleza' },
   { key: 'salao_barbearia', label: 'Salão ou barbearia' },
-  { key: 'estetica_estudio', label: 'Estética ou estúdio' },
-  { key: 'outro', label: 'Outro' },
+  { key: 'pilates_estudio', label: 'Pilates, estúdio ou personal' },
+  { key: 'outro', label: 'Outro serviço com horário marcado' },
 ]
 
-export const DOR_OPTIONS: { key: DorKey; label: string }[] = [
-  { key: 'demora_resposta', label: 'Cliente manda mensagem e eu demoro para responder' },
-  { key: 'perde_fora_horario', label: 'Perco cliente fora do horário' },
-  { key: 'esquece_retorno', label: 'Esqueço de dar retorno' },
-  { key: 'preso_celular', label: 'Fico o dia todo preso no celular' },
+export const VOLUME_OPTIONS: Opcao<VolumeKey>[] = [
+  { key: 'ate_20', label: 'Até 20' },
+  { key: '21_50', label: 'De 21 a 50' },
+  { key: '51_100', label: 'De 51 a 100' },
+  { key: 'mais_100', label: 'Mais de 100' },
+]
+
+export const QUEM_ATENDE_OPTIONS: Opcao<QuemAtendeKey>[] = [
+  { key: 'eu_mesmo', label: 'Eu mesmo, entre um atendimento e outro' },
+  { key: 'recepcao', label: 'Uma recepcionista ou secretária' },
+  { key: 'ninguem_fixo', label: 'Ninguém fixo, responde quem estiver livre' },
+]
+
+export const DOR_OPTIONS: Opcao<DorKey>[] = [
+  { key: 'demora_resposta', label: 'O cliente chama e demora para ter resposta' },
+  { key: 'perde_fora_horario', label: 'Perco agendamento de quem chama à noite ou no fim de semana' },
+  { key: 'faltas', label: 'Clientes faltam ou esquecem o horário' },
+  { key: 'preso_celular', label: 'Passo o dia no celular marcando e remarcando horário' },
 ]
 
 export const OFERTA_TITULOS: Record<DorKey, string> = {
-  demora_resposta: 'Pare de perder clientes por demora na resposta',
-  perde_fora_horario: 'Continue presente mesmo fora do horário de atendimento',
-  esquece_retorno: 'Não esqueça mais de dar retorno para um cliente',
-  preso_celular: 'Tenha mais tempo livre sem deixar o atendimento de lado',
+  demora_resposta: 'Responda todo cliente na hora, mesmo no meio de um atendimento',
+  perde_fora_horario: 'Sua agenda continua enchendo à noite e no fim de semana',
+  faltas: 'Menos faltas com lembrete automático pelo WhatsApp',
+  preso_celular: 'Pare de marcar horário na mão pelo celular',
+}
+
+/** Frase de diagnóstico mostrada na oferta, a partir do volume e de quem atende. */
+export function diagnostico(volume: VolumeKey, quemAtende: QuemAtendeKey): string {
+  const volumeTxt: Record<VolumeKey, string> = {
+    ate_20: 'até 20 atendimentos por semana',
+    '21_50': 'de 21 a 50 atendimentos por semana',
+    '51_100': 'de 51 a 100 atendimentos por semana',
+    mais_100: 'mais de 100 atendimentos por semana',
+  }
+  const quemTxt: Record<QuemAtendeKey, string> = {
+    eu_mesmo: 'e você mesmo respondendo o WhatsApp',
+    recepcao: 'e a recepção dividindo o tempo entre telefone, balcão e WhatsApp',
+    ninguem_fixo: 'e sem ninguém fixo no WhatsApp',
+  }
+  return `Com ${volumeTxt[volume]} ${quemTxt[quemAtende]}, cada mensagem sem resposta rápida pode virar um horário vazio. A secretária virtual responde na hora, agenda sozinha e manda lembrete antes do horário.`
 }
 
 export const WHATSAPP_ATENDENTE_LINK = `https://wa.me/5567992234078?text=${encodeURIComponent(
