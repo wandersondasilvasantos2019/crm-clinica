@@ -11,7 +11,7 @@ import {
   ChevronDown,
   X,
   ClipboardList,
-  UtensilsCrossed,
+  Package,
   PlayCircle,
   LifeBuoy,
   type LucideIcon,
@@ -48,7 +48,7 @@ const NAV_ITEMS_PEDIDOS: NavItem[] = NAV_ITEMS.flatMap((item) => {
     return [{ to: '/app/pedidos', label: 'Pedidos', icon: ClipboardList }]
   }
   if (item.to === '/app/agendamentos') {
-    return [{ to: '/app/cardapio', label: 'Produtos', icon: UtensilsCrossed }]
+    return [{ to: '/app/cardapio', label: 'Produtos', icon: Package }]
   }
   if (item.to === '/app/estatisticas') {
     return []
