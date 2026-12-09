@@ -40,20 +40,26 @@ export const OFERTA_TITULOS: Record<DorKey, string> = {
   preso_celular: 'Pare de marcar horário na mão pelo celular',
 }
 
-/** Frase de diagnóstico mostrada na oferta, a partir do volume e de quem atende. */
-export function diagnostico(volume: VolumeKey, quemAtende: QuemAtendeKey): string {
+/** Frase de diagnóstico mostrada na oferta, a partir do volume, de quem atende e da dor. */
+export function diagnostico(volume: VolumeKey, quemAtende: QuemAtendeKey, dor: DorKey): string {
   const volumeTxt: Record<VolumeKey, string> = {
     ate_20: 'até 20 atendimentos por semana',
-    '21_50': 'de 21 a 50 atendimentos por semana',
-    '51_100': 'de 51 a 100 atendimentos por semana',
+    '21_50': '21 a 50 atendimentos por semana',
+    '51_100': '51 a 100 atendimentos por semana',
     mais_100: 'mais de 100 atendimentos por semana',
   }
   const quemTxt: Record<QuemAtendeKey, string> = {
-    eu_mesmo: 'e você mesmo respondendo o WhatsApp',
-    recepcao: 'e a recepção dividindo o tempo entre telefone, balcão e WhatsApp',
-    ninguem_fixo: 'e sem ninguém fixo no WhatsApp',
+    eu_mesmo: 'você mesmo respondendo o WhatsApp',
+    recepcao: 'a recepção dividindo o tempo entre balcão, telefone e WhatsApp',
+    ninguem_fixo: 'ninguém fixo no WhatsApp',
   }
-  return `Com ${volumeTxt[volume]} ${quemTxt[quemAtende]}, cada mensagem sem resposta rápida pode virar um horário vazio. A secretária virtual responde na hora, agenda sozinha e manda lembrete antes do horário.`
+  const dorTxt: Record<DorKey, string> = {
+    demora_resposta: 'cada mensagem que espera resposta é um cliente que pode marcar com outro.',
+    perde_fora_horario: 'quem chama à noite ou no fim de semana costuma marcar com quem responde primeiro.',
+    faltas: 'cada falta sem aviso é um horário que poderia ter sido preenchido.',
+    preso_celular: 'marcar e remarcar pelo celular toma horas que poderiam ir para os atendimentos.',
+  }
+  return `Com ${volumeTxt[volume]} e ${quemTxt[quemAtende]}, ${dorTxt[dor]} A secretária virtual responde na hora, agenda sozinha e manda lembrete antes do horário.`
 }
 
 export const WHATSAPP_ATENDENTE_LINK = `https://wa.me/5567992234078?text=${encodeURIComponent(
