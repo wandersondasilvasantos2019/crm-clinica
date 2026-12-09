@@ -15,9 +15,7 @@ drop table if exists public.itens_cardapio;
 drop function if exists public.pedidos_set_timestamps();
 
 -- 3) Colunas de config_cliente só usadas por pedidos (entrega, pagamento, alerta sonoro).
-alter table public.config_cliente drop constraint if exists config_cliente_entrega_valores_check;
-alter table public.config_cliente drop constraint if exists config_cliente_entrega_modo_check;
-alter table public.config_cliente drop constraint if exists config_cliente_taxa_entrega_por_km_check;
+-- (os checks dessas colunas caem junto com elas)
 alter table public.config_cliente
   drop column if exists taxa_entrega_por_km,
   drop column if exists taxa_entrega_fixa,
@@ -29,13 +27,13 @@ alter table public.config_cliente
   drop column if exists alerta_intervalo_s;
 
 -- 4) tipo_negocio fica, mas só aceita 'agendamento' (default também).
-alter table public.config_cliente drop constraint if exists config_cliente_tipo_negocio_check;
+alter table public.config_cliente drop constraint if exists config_cliente_tipo_negocio_valido;
 alter table public.config_cliente
-  add constraint config_cliente_tipo_negocio_check check (tipo_negocio = 'agendamento');
+  add constraint config_cliente_tipo_negocio_valido check (tipo_negocio = 'agendamento');
 alter table public.config_cliente alter column tipo_negocio set default 'agendamento';
 
-alter table public.pagamentos drop constraint if exists pagamentos_tipo_negocio_check;
+alter table public.pagamentos drop constraint if exists pagamentos_tipo_negocio_chk;
 alter table public.pagamentos
-  add constraint pagamentos_tipo_negocio_check check (tipo_negocio is null or tipo_negocio = 'agendamento');
+  add constraint pagamentos_tipo_negocio_chk check (tipo_negocio is null or tipo_negocio = 'agendamento');
 
 commit;

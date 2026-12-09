@@ -2,11 +2,11 @@
 
 begin;
 
-alter table public.pagamentos drop constraint if exists pagamentos_tipo_negocio_check;
-alter table public.pagamentos add constraint pagamentos_tipo_negocio_check
+alter table public.pagamentos drop constraint if exists pagamentos_tipo_negocio_chk;
+alter table public.pagamentos add constraint pagamentos_tipo_negocio_chk
   check (tipo_negocio is null or tipo_negocio = any (array['agendamento','pedidos']));
-alter table public.config_cliente drop constraint if exists config_cliente_tipo_negocio_check;
-alter table public.config_cliente add constraint config_cliente_tipo_negocio_check
+alter table public.config_cliente drop constraint if exists config_cliente_tipo_negocio_valido;
+alter table public.config_cliente add constraint config_cliente_tipo_negocio_valido
   check (tipo_negocio = any (array['agendamento','pedidos']));
 
 alter table public.config_cliente
@@ -18,6 +18,14 @@ alter table public.config_cliente
   add column if not exists entrega_modo text not null default 'por_km',
   add column if not exists taxa_entrega_fixa numeric,
   add column if not exists entrega_max_km numeric;
+alter table public.config_cliente add constraint config_cliente_alerta_som_check
+  check (alerta_som = any (array['alarme','campainha','bipe','suave']));
+alter table public.config_cliente add constraint config_cliente_alerta_volume_check
+  check (alerta_volume >= 0.1 and alerta_volume <= 1);
+alter table public.config_cliente add constraint config_cliente_alerta_intervalo_s_check
+  check (alerta_intervalo_s = any (array[0, 5, 10]));
+alter table public.config_cliente add constraint config_cliente_taxa_por_km_check
+  check (taxa_entrega_por_km is null or taxa_entrega_por_km >= 0);
 alter table public.config_cliente add constraint config_cliente_entrega_modo_check
   check (entrega_modo in ('por_km','fixa'));
 alter table public.config_cliente add constraint config_cliente_entrega_valores_check check (
