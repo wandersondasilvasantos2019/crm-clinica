@@ -102,6 +102,9 @@ export default function App() {
           </ProtectedRoute>
         }
       />
+      {/* Rotas antigas (ex.: /app/pedidos, /app/cardapio) e endereços inexistentes não ficam em branco. */}
+      <Route path="/app/*" element={<Navigate to="/app" replace />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )
 }
