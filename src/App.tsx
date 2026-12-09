@@ -1,6 +1,5 @@
 import { Routes, Route, Navigate } from 'react-router-dom'
 import ProtectedRoute from '@/components/ProtectedRoute'
-import RequireTipoNegocio from '@/components/RequireTipoNegocio'
 import Layout from '@/components/layout/Layout'
 import Login from '@/pages/Login'
 import Dashboard from '@/pages/Dashboard'
@@ -11,8 +10,6 @@ import Configuracoes from '@/pages/Configuracoes'
 import Atendimentos from '@/pages/Atendimentos'
 import Tutorial from '@/pages/Tutorial'
 import ClienteNovo from '@/pages/ClienteNovo'
-import Cardapio from '@/pages/Cardapio'
-import Pedidos from '@/pages/Pedidos'
 import AgendarPublico from '@/pages/public/AgendarPublico'
 import Landing from '@/pages/public/Landing'
 import Quiz from '@/pages/public/Quiz'
@@ -40,9 +37,7 @@ export default function App() {
         element={
           <ProtectedRoute>
             <Layout>
-              <RequireTipoNegocio tipo="agendamento">
-                <Contatos />
-              </RequireTipoNegocio>
+              <Contatos />
             </Layout>
           </ProtectedRoute>
         }
@@ -52,9 +47,7 @@ export default function App() {
         element={
           <ProtectedRoute>
             <Layout>
-              <RequireTipoNegocio tipo="agendamento">
-                <Agendamentos />
-              </RequireTipoNegocio>
+              <Agendamentos />
             </Layout>
           </ProtectedRoute>
         }
@@ -64,9 +57,7 @@ export default function App() {
         element={
           <ProtectedRoute>
             <Layout>
-              <RequireTipoNegocio tipo="agendamento">
-                <Estatisticas />
-              </RequireTipoNegocio>
+              <Estatisticas />
             </Layout>
           </ProtectedRoute>
         }
@@ -97,30 +88,6 @@ export default function App() {
           <ProtectedRoute>
             <Layout>
               <Tutorial />
-            </Layout>
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/app/cardapio"
-        element={
-          <ProtectedRoute>
-            <Layout>
-              <RequireTipoNegocio tipo="pedidos">
-                <Cardapio />
-              </RequireTipoNegocio>
-            </Layout>
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/app/pedidos"
-        element={
-          <ProtectedRoute>
-            <Layout>
-              <RequireTipoNegocio tipo="pedidos">
-                <Pedidos />
-              </RequireTipoNegocio>
             </Layout>
           </ProtectedRoute>
         }

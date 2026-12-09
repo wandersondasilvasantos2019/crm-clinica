@@ -1,19 +1,11 @@
-import type { DorKey, RamoKey, TipoNegocioQuiz } from '@/types/quiz'
+import type { DorKey, RamoKey } from '@/types/quiz'
 
-export const RAMO_OPTIONS: Record<TipoNegocioQuiz, { key: RamoKey; label: string }[]> = {
-  agendamento: [
-    { key: 'clinica_consultorio', label: 'Clínica ou consultório' },
-    { key: 'salao_barbearia', label: 'Salão ou barbearia' },
-    { key: 'estetica_estudio', label: 'Estética ou estúdio' },
-    { key: 'outro', label: 'Outro' },
-  ],
-  pedidos: [
-    { key: 'restaurante_lanchonete', label: 'Restaurante ou lanchonete' },
-    { key: 'pizzaria_delivery', label: 'Pizzaria ou delivery' },
-    { key: 'loja', label: 'Loja' },
-    { key: 'outro', label: 'Outro' },
-  ],
-}
+export const RAMO_OPTIONS: { key: RamoKey; label: string }[] = [
+  { key: 'clinica_consultorio', label: 'Clínica ou consultório' },
+  { key: 'salao_barbearia', label: 'Salão ou barbearia' },
+  { key: 'estetica_estudio', label: 'Estética ou estúdio' },
+  { key: 'outro', label: 'Outro' },
+]
 
 export const DOR_OPTIONS: { key: DorKey; label: string }[] = [
   { key: 'demora_resposta', label: 'Cliente manda mensagem e eu demoro para responder' },

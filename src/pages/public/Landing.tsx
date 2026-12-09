@@ -219,7 +219,7 @@ export default function Landing() {
             Tenha sua operação organizada em um só lugar
           </h3>
           <p className="mt-3 text-brand-gray">
-            Acompanhe contatos, agendamentos, pedidos e informações importantes sem depender de
+            Acompanhe contatos, agendamentos e informações importantes sem depender de
             dezenas de conversas espalhadas pelo WhatsApp.
           </p>
         </div>

@@ -10,15 +10,12 @@ import {
   LogOut,
   ChevronDown,
   X,
-  ClipboardList,
-  Package,
   PlayCircle,
   LifeBuoy,
   type LucideIcon,
 } from 'lucide-react'
 import clsx from 'clsx'
 import { useAuth } from '@/context/AuthContext'
-import { useInstance } from '@/context/InstanceContext'
 import LogoWsantos from '@/components/LogoWsantos'
 import { SUPORTE_WHATSAPP_LINK } from '@/lib/onboarding'
 
@@ -41,21 +38,6 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/app/tutorial', label: 'Tutorial', icon: PlayCircle },
 ]
 
-// Vertical de pedidos (restaurante/marmitaria): troca Contatos/Agendamentos por Pedidos/Produtos
-// e esconde Estatísticas (só tem métricas de agendamento).
-const NAV_ITEMS_PEDIDOS: NavItem[] = NAV_ITEMS.flatMap((item) => {
-  if (item.to === '/app/contatos') {
-    return [{ to: '/app/pedidos', label: 'Pedidos', icon: ClipboardList }]
-  }
-  if (item.to === '/app/agendamentos') {
-    return [{ to: '/app/cardapio', label: 'Produtos', icon: Package }]
-  }
-  if (item.to === '/app/estatisticas') {
-    return []
-  }
-  return [item]
-})
-
 interface SidebarProps {
   mobileOpen: boolean
   onClose: () => void
@@ -63,10 +45,7 @@ interface SidebarProps {
 
 export default function Sidebar({ mobileOpen, onClose }: SidebarProps) {
   const { signOut, user, role } = useAuth()
-  const { instances, instanceId } = useInstance()
-  const tipoNegocio = instances.find((i) => i.instance_id === instanceId)?.tipo_negocio
-  const navItems = tipoNegocio === 'pedidos' ? NAV_ITEMS_PEDIDOS : NAV_ITEMS
-  const visibleNavItems = navItems.filter((item) => !item.adminOnly || role === 'admin')
+  const visibleNavItems = NAV_ITEMS.filter((item) => !item.adminOnly || role === 'admin')
 
   return (
     <>

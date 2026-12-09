@@ -4,7 +4,6 @@ import LogoWsantos from '@/components/LogoWsantos'
 import PublicShell from '@/components/public/PublicShell'
 import BackButton from '@/components/quiz/BackButton'
 import QuizProgressBar from '@/components/quiz/QuizProgressBar'
-import StepTipoNegocio from '@/components/quiz/StepTipoNegocio'
 import StepRamo from '@/components/quiz/StepRamo'
 import StepDor from '@/components/quiz/StepDor'
 import StepContato from '@/components/quiz/StepContato'
@@ -14,10 +13,9 @@ import StepPix from '@/components/quiz/StepPix'
 import { normalizePhoneForStorage } from '@/lib/phone'
 import { consultarStatusPix, gerarPix } from '@/lib/quizPix'
 import { clearQuizState, loadQuizState, saveQuizState, type QuizStep } from '@/lib/quizStorage'
-import type { DorKey, QuizAnswers, RamoKey, TipoNegocioQuiz } from '@/types/quiz'
+import type { DorKey, QuizAnswers, RamoKey } from '@/types/quiz'
 
 const EMPTY_ANSWERS: QuizAnswers = {
-  tipoNegocio: null,
   ramo: null,
   dor: null,
   nome: '',
@@ -81,7 +79,7 @@ export default function Quiz() {
       empresa: answers.empresa,
       whatsapp: normalizePhoneForStorage(answers.whatsappMasked),
       email: answers.email,
-      tipo_negocio: answers.tipoNegocio as TipoNegocioQuiz,
+      tipo_negocio: 'agendamento',
       ramo: answers.ramo as RamoKey,
       dor: answers.dor as DorKey,
     })
@@ -116,8 +114,7 @@ export default function Quiz() {
     }
     if (step === 2) setStep(1)
     else if (step === 3) setStep(2)
-    else if (step === 4) setStep(3)
-    else if (step === 'resumo') setStep(4)
+    else if (step === 'resumo') setStep(3)
     else if (step === 'oferta') setStep('resumo')
     else if (step === 'pix') {
       pixRequestIdRef.current += 1
@@ -140,34 +137,24 @@ export default function Quiz() {
       {showBackButton && <BackButton onClick={handleBack} />}
 
       {step === 1 && (
-        <StepTipoNegocio
-          onSelect={(tipo) => {
-            setAnswers((a) => ({ ...a, tipoNegocio: tipo, ramo: null }))
+        <StepRamo
+          onSelect={(ramo) => {
+            setAnswers((a) => ({ ...a, ramo }))
             setStep(2)
           }}
         />
       )}
 
-      {step === 2 && answers.tipoNegocio && (
-        <StepRamo
-          tipoNegocio={answers.tipoNegocio}
-          onSelect={(ramo) => {
-            setAnswers((a) => ({ ...a, ramo }))
+      {step === 2 && (
+        <StepDor
+          onSelect={(dor) => {
+            setAnswers((a) => ({ ...a, dor }))
             setStep(3)
           }}
         />
       )}
 
       {step === 3 && (
-        <StepDor
-          onSelect={(dor) => {
-            setAnswers((a) => ({ ...a, dor }))
-            setStep(4)
-          }}
-        />
-      )}
-
-      {step === 4 && (
         <StepContato
           nome={answers.nome}
           empresa={answers.empresa}
@@ -187,7 +174,7 @@ export default function Quiz() {
           whatsappMasked={answers.whatsappMasked}
           email={answers.email}
           onConfirm={() => setStep('oferta')}
-          onCorrigir={() => setStep(4)}
+          onCorrigir={() => setStep(3)}
         />
       )}
 

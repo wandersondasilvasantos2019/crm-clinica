@@ -22,7 +22,7 @@ export default function AgendarPublico() {
   const [clinicError, setClinicError] = useState(false)
   const [clinic, setClinic] = useState<Pick<
     ConfigCliente,
-    'instance_id' | 'slug' | 'tipo_negocio' | 'nome_empresa' | 'logo_url' | 'cor_primaria'
+    'instance_id' | 'slug' | 'nome_empresa' | 'logo_url' | 'cor_primaria'
   > | null>(null)
 
   const [catalogLoading, setCatalogLoading] = useState(true)
@@ -51,13 +51,12 @@ export default function AgendarPublico() {
       setClinicLoading(true)
       const { data, error } = await supabasePublic
         .from('config_cliente')
-        .select('instance_id, slug, tipo_negocio, nome_empresa, logo_url, cor_primaria')
+        .select('instance_id, slug, nome_empresa, logo_url, cor_primaria')
         .eq('slug', slug)
         .maybeSingle()
 
       if (cancelled) return
-      // Restaurante (vertical de pedidos) não tem agenda: trata como link inválido.
-      if (error || !data || data.tipo_negocio === 'pedidos') {
+      if (error || !data) {
         setClinicError(true)
         setClinicLoading(false)
         return

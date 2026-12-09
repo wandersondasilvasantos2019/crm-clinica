@@ -1,18 +1,15 @@
-export type TipoNegocioQuiz = 'agendamento' | 'pedidos'
+/** O quiz só vende a vertical de agendamento. */
+export type TipoNegocioQuiz = 'agendamento'
 
 export type RamoKey =
   | 'clinica_consultorio'
   | 'salao_barbearia'
   | 'estetica_estudio'
-  | 'restaurante_lanchonete'
-  | 'pizzaria_delivery'
-  | 'loja'
   | 'outro'
 
 export type DorKey = 'demora_resposta' | 'perde_fora_horario' | 'esquece_retorno' | 'preso_celular'
 
 export interface QuizAnswers {
-  tipoNegocio: TipoNegocioQuiz | null
   ramo: RamoKey | null
   dor: DorKey | null
   nome: string

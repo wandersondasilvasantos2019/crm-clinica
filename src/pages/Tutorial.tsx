@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import { useInstance } from '@/context/InstanceContext'
-import { CHECKLIST_AGENDAMENTO, CHECKLIST_PEDIDOS } from '@/lib/tutorialChecklist'
+import { CHECKLIST_AGENDAMENTO } from '@/lib/tutorialChecklist'
 import { SUPORTE_WHATSAPP_LINK, TUTORIAL_VIDEO_URLS, checklistStorageKey } from '@/lib/onboarding'
 import VideoComCapa from '@/components/onboarding/VideoComCapa'
 import ChecklistPrimeirosPassos from '@/components/tutorial/ChecklistPrimeirosPassos'
@@ -14,13 +14,6 @@ const PASSO_A_PASSO: Record<TipoNegocio, string[]> = {
     'A secretária passa a conversar com seus clientes e agendar horários automaticamente.',
     'Os contatos aparecem em Contatos e os horários marcados em Agendamentos.',
     'Acompanhe as conversas em tempo real em Atendimentos.',
-  ],
-  pedidos: [
-    'Cadastre seus produtos em Produtos.',
-    'Configure entrega, pagamento e horário de funcionamento em Configurações.',
-    'Conecte o WhatsApp do seu negócio em Configurações.',
-    'A secretária conversa com seus clientes e fecha os pedidos automaticamente.',
-    'Acompanhe os pedidos em Pedidos e as conversas em Atendimentos.',
   ],
 }
 
@@ -50,7 +43,7 @@ export default function Tutorial() {
     setCarregandoAutomaticos(true)
 
     async function run() {
-      const itens = tipoNegocio === 'pedidos' ? CHECKLIST_PEDIDOS : CHECKLIST_AGENDAMENTO
+      const itens = CHECKLIST_AGENDAMENTO
       const resultados: Record<string, boolean> = {}
       await Promise.all(
         itens
@@ -93,7 +86,7 @@ export default function Tutorial() {
     )
   }
 
-  const checklist = tipoNegocio === 'pedidos' ? CHECKLIST_PEDIDOS : CHECKLIST_AGENDAMENTO
+  const checklist = CHECKLIST_AGENDAMENTO
   const concluidosPorId: Record<string, boolean> = {}
   checklist.forEach((item) => {
     concluidosPorId[item.id] = item.manual ? !!manualChecked[item.id] : !!autoChecked[item.id]
