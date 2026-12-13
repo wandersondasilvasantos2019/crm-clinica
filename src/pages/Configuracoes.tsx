@@ -4,6 +4,7 @@ import TrocarSenhaSection from '@/components/configuracoes/TrocarSenhaSection'
 import ServicosSection from '@/components/configuracoes/ServicosSection'
 import ProfissionaisSection from '@/components/configuracoes/ProfissionaisSection'
 import ConectarWhatsappSection from '@/components/configuracoes/ConectarWhatsappSection'
+import LinkAgendamentoSection from '@/components/configuracoes/LinkAgendamentoSection'
 
 export default function Configuracoes() {
   const { instanceId } = useInstance()
@@ -22,6 +23,7 @@ export default function Configuracoes() {
       </div>
 
       <ConfigClienteSection />
+      <LinkAgendamentoSection />
       <TrocarSenhaSection />
       <ConectarWhatsappSection />
       <ServicosSection instanceId={instanceId} />
