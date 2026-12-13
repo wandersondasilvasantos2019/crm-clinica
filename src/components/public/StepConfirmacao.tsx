@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { CalendarDays, Clock, Stethoscope, User } from 'lucide-react'
+import { CalendarDays, Clock, Briefcase, User } from 'lucide-react'
 import { supabasePublic } from '@/lib/supabasePublic'
 import { capitalizeFirst, formatCurrency, parseDataHoraClinica } from '@/lib/format'
 import { isValidPhoneInput, maskPhoneInput, normalizePhoneForStorage } from '@/lib/phone'
@@ -143,7 +143,7 @@ export default function StepConfirmacao({
 
       <div className="space-y-2 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
         <div className="flex items-center gap-2.5 text-sm text-gray-700">
-          <Stethoscope className="h-4 w-4 text-gray-400" />
+          <Briefcase className="h-4 w-4 text-gray-400" />
           {servico.nome}
         </div>
         <div className="flex items-center gap-2.5 text-sm text-gray-700">
