@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Loader2, Pencil, Plus, Trash2 } from 'lucide-react'
+import { Loader2, Pencil, Plus, Trash2, Upload } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
 import { formatCurrency } from '@/lib/format'
 import ServicoModal from './ServicoModal'
+import ImportarServicosModal from './ImportarServicosModal'
 import type { Servico } from '@/types/database'
 
 export default function ServicosSection({ instanceId }: { instanceId: string }) {
@@ -10,6 +11,7 @@ export default function ServicosSection({ instanceId }: { instanceId: string }) 
   const [loading, setLoading] = useState(true)
   const [modalOpen, setModalOpen] = useState(false)
   const [editing, setEditing] = useState<Servico | null>(null)
+  const [importOpen, setImportOpen] = useState(false)
 
   async function load() {
     setLoading(true)
@@ -40,16 +42,22 @@ export default function ServicosSection({ instanceId }: { instanceId: string }) 
           <h2 className="text-base font-semibold text-gray-900">Serviços</h2>
           <p className="text-sm text-gray-400">Serviços oferecidos pelo negócio</p>
         </div>
-        <button
-          className="btn-primary"
-          onClick={() => {
-            setEditing(null)
-            setModalOpen(true)
-          }}
-        >
-          <Plus className="h-4 w-4" />
-          Novo serviço
-        </button>
+        <div className="flex flex-wrap justify-end gap-2">
+          <button className="btn-secondary" onClick={() => setImportOpen(true)}>
+            <Upload className="h-4 w-4" />
+            Importar tabela
+          </button>
+          <button
+            className="btn-primary"
+            onClick={() => {
+              setEditing(null)
+              setModalOpen(true)
+            }}
+          >
+            <Plus className="h-4 w-4" />
+            Novo serviço
+          </button>
+        </div>
       </div>
 
       {loading ? (
@@ -125,6 +133,14 @@ export default function ServicosSection({ instanceId }: { instanceId: string }) 
         onSaved={load}
         instanceId={instanceId}
         servico={editing}
+      />
+
+      <ImportarServicosModal
+        open={importOpen}
+        onClose={() => setImportOpen(false)}
+        onSaved={load}
+        instanceId={instanceId}
+        servicosExistentes={servicos}
       />
     </section>
   )
