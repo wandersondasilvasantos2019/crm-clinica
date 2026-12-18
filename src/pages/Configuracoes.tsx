@@ -5,6 +5,7 @@ import ServicosSection from '@/components/configuracoes/ServicosSection'
 import ProfissionaisSection from '@/components/configuracoes/ProfissionaisSection'
 import ConectarWhatsappSection from '@/components/configuracoes/ConectarWhatsappSection'
 import LinkAgendamentoSection from '@/components/configuracoes/LinkAgendamentoSection'
+import ApagarMemoriaSection from '@/components/configuracoes/ApagarMemoriaSection'
 
 export default function Configuracoes() {
   const { instanceId } = useInstance()
@@ -26,6 +27,7 @@ export default function Configuracoes() {
       <LinkAgendamentoSection />
       <TrocarSenhaSection />
       <ConectarWhatsappSection />
+      <ApagarMemoriaSection />
       <ServicosSection instanceId={instanceId} />
       <ProfissionaisSection instanceId={instanceId} />
     </div>
