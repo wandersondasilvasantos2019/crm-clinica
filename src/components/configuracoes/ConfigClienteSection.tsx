@@ -125,7 +125,7 @@ export default function ConfigClienteSection() {
             id="instrucoes_agente"
             className="input"
             rows={6}
-            maxLength={2000}
+            maxLength={3000}
             value={instrucoesAgente}
             onChange={(e) => setInstrucoesAgente(e.target.value)}
             placeholder={
@@ -133,7 +133,7 @@ export default function ConfigClienteSection() {
             }
           />
           <p className="mt-1 text-right text-xs text-gray-400">
-            {instrucoesAgente.length} / 2000
+            {instrucoesAgente.length} / 3000
           </p>
         </div>
 
